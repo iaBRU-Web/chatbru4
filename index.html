@@ -4,6 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHATBRU4 // NEXUS_RELAY_NODE // AUTO_MESSENGER</title>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>CHATBRU4.VERCEL.APP</h1>
+            <p>═══ NEXUS RELAY NODE // AUTO MESSENGER SYSTEM ═══</p>
+        </div>
+        
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">MESSAGES SENT</div>
+                <div class="stat-value" id="msg-count">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">SUCCESS RATE</div>
+                <div class="stat-value" id="success-rate">100%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">UPTIME</div>
+                <div class="stat-value" id="uptime">00:00</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">RELAY COUNT</div>
+                <div class="stat-value" id="relay-count">0</div>
+            </div>
+        </div>
+        
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- TERMINAL -->
+            <div class="terminal-panel">
+                <div class="terminal-header">
+                    ▶ SYSTEM ACTIVITY MONITOR
+                </div>
+                <div id="terminal"></div>
+            </div>
+            
+            <!-- SIDE PANEL -->
+            <div class="side-panel">
+                <!-- CONNECTION STATUS -->
+                <div class="info-box">
+                    <h3>📡 CONNECTION STATUS</h3>
+                    <div class="connection-status">
+                        <div class="conn-item" id="conn-chatbru2">
+                            <span>chatbru2.vercel.app</span>
+                            <div class="status-dot" id="dot-chatbru2"></div>
+                        </div>
+                        <div class="conn-item" id="conn-chatbru1">
+                            <span>chatbru1.vercel.app</span>
+                            <div class="status-dot" id="dot-chatbru1"></div>
+                        </div>
+                    </div>
+                    <div class="loading-bar">
+                        <div class="loading-fill"></div>
+                    </div>
+                </div>
+                
+                <!-- SYSTEM INFO -->
+                <div class="info-box">
+                    <h3>⚙️ SYSTEM CONFIGURATION</h3>
+                    <div class="info-item">Node: <span>CHATBRU4</span></div>
+                    <div class="info-item">Primary Target: <span>chatbru2.vercel.app</span></div>
+                    <div class="info-item">Secondary Target: <span>chatbru1.vercel.app</span></div>
+                    <div class="info-item">Mode: <span id="mode-text">AUTO</span></div>
+                    <div class="info-item">Interval: <span id="interval-text">7s</span></div>
+                    <div class="info-item">API: <span>Ably Realtime</span></div>
+                </div>
+                
+                <!-- CONTROL PANEL -->
+                <div class="control-panel">
+                    <h3>🎮 CONTROLS</h3>
+                    <button class="control-btn active" id="auto-btn" onclick="toggleAuto()">AUTO MODE: ON</button>
+                    <button class="control-btn" onclick="sendManual()">SEND MANUAL MESSAGE</button>
+                    <button class="control-btn" onclick="clearLogs()">CLEAR LOGS</button>
+                </div>
+                
+                <!-- MESSAGE INPUT -->
+                <div class="message-input-panel">
+                    <h3>✉️ CUSTOM MESSAGE</h3>
+                    <textarea class="message-input" id="custom-msg" placeholder="Enter custom message to broadcast..."></textarea>
+                    <button class="send-btn" onclick="sendCustomMessage()">BROADCAST NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <style>
         :root {
             --neon-green: #00ff88;
@@ -297,95 +386,6 @@
         .log-orange { color: var(--neon-orange); }
         .log-pink { color: var(--neon-pink); }
     </style>
-</head>
-<body>
-    <canvas id="matrix"></canvas>
-    
-    <div class="container">
-        <!-- HEADER -->
-        <div class="header">
-            <h1>CHATBRU4.VERCEL.APP</h1>
-            <p>═══ NEXUS RELAY NODE // AUTO MESSENGER SYSTEM ═══</p>
-        </div>
-        
-        <!-- STATS GRID -->
-        <div class="stats-grid">
-            <div class="stat-box">
-                <div class="stat-label">MESSAGES SENT</div>
-                <div class="stat-value" id="msg-count">0</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label">SUCCESS RATE</div>
-                <div class="stat-value" id="success-rate">100%</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label">UPTIME</div>
-                <div class="stat-value" id="uptime">00:00</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label">RELAY COUNT</div>
-                <div class="stat-value" id="relay-count">0</div>
-            </div>
-        </div>
-        
-        <!-- MAIN CONTENT -->
-        <div class="main-content">
-            <!-- TERMINAL -->
-            <div class="terminal-panel">
-                <div class="terminal-header">
-                    ▶ SYSTEM ACTIVITY MONITOR
-                </div>
-                <div id="terminal"></div>
-            </div>
-            
-            <!-- SIDE PANEL -->
-            <div class="side-panel">
-                <!-- CONNECTION STATUS -->
-                <div class="info-box">
-                    <h3>📡 CONNECTION STATUS</h3>
-                    <div class="connection-status">
-                        <div class="conn-item" id="conn-chatbru2">
-                            <span>chatbru2.vercel.app</span>
-                            <div class="status-dot" id="dot-chatbru2"></div>
-                        </div>
-                        <div class="conn-item" id="conn-chatbru1">
-                            <span>chatbru1.vercel.app</span>
-                            <div class="status-dot" id="dot-chatbru1"></div>
-                        </div>
-                    </div>
-                    <div class="loading-bar">
-                        <div class="loading-fill"></div>
-                    </div>
-                </div>
-                
-                <!-- SYSTEM INFO -->
-                <div class="info-box">
-                    <h3>⚙️ SYSTEM CONFIGURATION</h3>
-                    <div class="info-item">Node: <span>CHATBRU4</span></div>
-                    <div class="info-item">Primary Target: <span>chatbru2.vercel.app</span></div>
-                    <div class="info-item">Secondary Target: <span>chatbru1.vercel.app</span></div>
-                    <div class="info-item">Mode: <span id="mode-text">AUTO</span></div>
-                    <div class="info-item">Interval: <span id="interval-text">7s</span></div>
-                    <div class="info-item">API: <span>Ably Realtime</span></div>
-                </div>
-                
-                <!-- CONTROL PANEL -->
-                <div class="control-panel">
-                    <h3>🎮 CONTROLS</h3>
-                    <button class="control-btn active" id="auto-btn" onclick="toggleAuto()">AUTO MODE: ON</button>
-                    <button class="control-btn" onclick="sendManual()">SEND MANUAL MESSAGE</button>
-                    <button class="control-btn" onclick="clearLogs()">CLEAR LOGS</button>
-                </div>
-                
-                <!-- MESSAGE INPUT -->
-                <div class="message-input-panel">
-                    <h3>✉️ CUSTOM MESSAGE</h3>
-                    <textarea class="message-input" id="custom-msg" placeholder="Enter custom message to broadcast..."></textarea>
-                    <button class="send-btn" onclick="sendCustomMessage()">BROADCAST NOW</button>
-                </div>
-            </div>
-        </div>
-    </div>
     
     <script src="https://cdn.ably.io/lib/ably.min-1.js"></script>
     <script>
